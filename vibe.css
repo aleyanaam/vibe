@@ -1,0 +1,77 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f9f3f3;
+    color: #333;
+}
+
+h1, h2, h3 {
+    color: #d5006d;
+    font-family: 'Cursive', sans-serif;
+}
+
+a {
+    color: #ff4081;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.header {
+    background-color: #ffe0f0;
+    padding: 20px;
+    text-align: center;
+}
+
+body.calm { background: #74ebd5; }
+body.chaos { background: #ff4d4d; }
+body.romantic { background: #ff99cc; }
+body.study { background: #f5f5dc; }
+body.party { background: linear-gradient(90deg, #ff00cc, #3333ff); }
+.button {
+
+    body.mood header
+    body.mood button
+    body.mood #gameArea
+    body.mood #movingCircle
+    
+    background-color: #ff4081;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button:hover {
+    background-color: #d5006d;
+}
+
+.card {
+    background-color: white;
+    border: 1px solid #f1c0c0;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+button.active {
+    transform: scale(1.1);
+    transition: transform 0.2s ease;
+  }
+.footer {
+    background-color: #ffe0f0;
+    text-align: center;
+    padding: 10px;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+.bag-image {
+    width: 100%; /* Adjust width as needed */
+    height: auto; /* Maintain aspect ratio */
+    border-radius: 10px; /* Match card border radius */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    margin-top: 10px; /* Space above the image */
+}

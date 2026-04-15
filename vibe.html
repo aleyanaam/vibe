@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Midnight Mood Lab</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            transition: all 0.5s ease;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            padding: 20px;
+            transition: all 0.5s ease;
+        }
+        
+        /* Buttons */
+        button {
+            margin: 8px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        /* Game */
+        #gameArea {
+            position: relative;
+            width: 100%;
+            height: 60vh;
+            transition: all 0.5s ease;
+        }
+        
+        #movingCircle {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+        
+        /* ========================= */
+        /* 🌊 CALM MODE */
+        /* ========================= */
+        body.calm {
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            color: #1e3c72;
+        }
+        
+        body.calm header {
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        body.calm button {
+            background: white;
+            color: #1e3c72;
+        }
+        
+        body.calm #gameArea {
+            background: rgba(255,255,255,0.4);
+        }
+        
+        body.calm #movingCircle {
+            background: #1e3c72;
+        }
+        
+        /* ========================= */
+        /* 🔥 CHAOS MODE */
+        /* ========================= */
+        body.chaos {
+            background: linear-gradient(45deg, red, orange, purple);
+            color: yellow;
+        }
+        
+        body.chaos header {
+            background: black;
+        }
+        
+        body.chaos button {
+            background: yellow;
+            color: black;
+        }
+        
+        body.chaos #gameArea {
+            background: black;
+        }
+        
+        body.chaos #movingCircle {
+            background: lime;
+            box-shadow: 0 0 20px lime;
+        }
+        
+        /* ========================= */
+        /* 💕 ROMANTIC MODE */
+        /* ========================= */
+        body.romantic {
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            color: white;
+        }
+        
+        body.romantic header {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        body.romantic button {
+            background: white;
+            color: #ff4d6d;
+        }
+        
+        body.romantic #movingCircle {
+            background: white;
+        }
+        
+        /* ========================= */
+        /* 📚 STUDY MODE */
+        /* ========================= */
+        body.study {
+            background: #f4f1ea;
+            color: #333;
+        }
+        
+        body.study header {
+            background: #d8cfc4;
+        }
+        
+        body.study button {
+            background: #333;
+            color: white;
+        }
+        
+        body.study #movingCircle {
+            background: #333;
+        }
+        
+        /* ========================= */
+        /* 🎉 PARTY MODE */
+        /* ========================= */
+        body.party {
+            background: linear-gradient(90deg, #ff00cc, #3333ff);
+            color: white;
+        }
+        
+        body.party header {
+            background: black;
+        }
+        
+        body.party button {
+            background: white;
+            color: #ff00cc;
+        }
+        
+        body.party #movingCircle {
+            background: yellow;
+            box-shadow: 0 0 25px yellow;
+        }
+        </style>
+         
+</head>
+
+<body>
+
+<header>
+    <h1>Midnight Mood Lab</h1>
+    <p>Change your mood, change your vibe!</p>
+
+    <button data-mood="calm">Calm</button>
+    <button data-mood="chaos">Chaos</button>
+    <button data-mood="romantic">Romantic</button>
+    <button data-mood="study">Study</button>
+    <button data-mood="party">Party</button>
+
+    <button id="quoteBtn">Get a Quote</button>
+    <button id="toggleModeBtn">Toggle Dark/Light</button>
+</header>
+
+<div id="quoteDisplay"></div>
+<div id="score">Score: 0</div>
+
+<div id="gameArea">
+    <div id="movingCircle"></div>
+</div>
+
+<script>
+    // MOOD SWITCHING
+    const moodButtons = document.querySelectorAll('[data-mood]');
+
+    moodButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const mood = button.getAttribute('data-mood');
+
+            document.body.classList.remove('calm','chaos','romantic','study','party');
+            document.body.classList.add(mood);
+
+            button.classList.add('active');
+            setTimeout(() => button.classList.remove('active'), 300);
+        });
+    });
+
+    // QUOTE GENERATOR
+    const quotes = [
+        "You are unstoppable.",
+        "Main character energy activated.",
+        "Stay soft, stay powerful.",
+        "Discipline > Motivation.",
+        "Romanticize your life."
+    ];
+
+    document.getElementById("quoteBtn").addEventListener("click", () => {
+        const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+        document.getElementById("quoteDisplay").textContent = randomQuote;
+    });
+
+    // DARK/LIGHT TOGGLE
+    document.getElementById("toggleModeBtn").addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+    });
+
+    // MINI GAME
+    const circle = document.getElementById("movingCircle");
+    const gameArea = document.getElementById("gameArea");
+    const scoreDisplay = document.getElementById("score");
+
+    let score = 0;
+
+    function moveCircle() {
+        const maxX = gameArea.clientWidth - 50;
+        const maxY = gameArea.clientHeight - 50;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        circle.style.left = randomX + "px";
+        circle.style.top = randomY + "px";
+    }
+
+    circle.addEventListener("click", () => {
+        score++;
+        scoreDisplay.textContent = "Score: " + score;
+        moveCircle();
+    });
+
+    // Move circle every 2 seconds
+    setInterval(moveCircle, 2000);
+</script>
+
+</body>
+</html>
